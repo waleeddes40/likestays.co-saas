@@ -35,6 +35,15 @@ export default {
       const url = new URL(request.url);
       const host = url.hostname;
 
+      if (url.pathname === "/tg-test") {
+        const r = await fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ chat_id: env.TG_CHAT, text: "Test OK" }),
+        });
+        return new Response("Telegram status: " + r.status);
+      }
+
       if (host === "likestays.co" || host === "www.likestays.co") {
         return html("<h2>Likestays - Main Site</h2>");
       }
